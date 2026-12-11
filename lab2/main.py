@@ -12,7 +12,10 @@ from PyQt5.QtWidgets import (
     QWidget,
 )
 
-from .model import RUBLES_PER_UNIT, CurrencyConverter
+if __package__:
+    from .model import RUBLES_PER_UNIT, CurrencyConverter
+else:
+    from model import RUBLES_PER_UNIT, CurrencyConverter
 
 
 CURRENCY_LABELS = {
