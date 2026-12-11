@@ -2,7 +2,7 @@ import sys
 from pathlib import Path
 
 from PyQt5.QtCore import Qt, pyqtSlot
-from PyQt5.QtGui import QColor, QKeySequence, QPainter, QPixmap
+from PyQt5.QtGui import QColor, QKeySequence, QPainter, QPixmap, QRegion
 from PyQt5.QtWidgets import (
     QApplication,
     QHBoxLayout,
@@ -137,7 +137,7 @@ class ImageWindow(QWidget):
             self.setMask(self.window_skin.mask())
             self.shape_button.setText("Вернуть прямоугольник")
         else:
-            self.clearMask()
+            self.setMask(QRegion(self.rect()))
             self.shape_button.setText("Изменить форму окна")
         self.update()
 
